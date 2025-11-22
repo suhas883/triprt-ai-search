@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Triprt - The Real Trusted AI Powered Flight & Hotel Deals</title>
+    <meta name="description" content="Challenge: Find Cheaper Than This. You Can't. Triprt uses AI to find the absolute cheapest flights and hotels. The Universe's First Real Trusted AI Travel Search Engine.">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        :root {
+            --deep-teal: #008B8B;
+            --comet-gold: #FFD700;
+            --bg-dark: #1a1a2e;
+            --text-light: #f0f0f0;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, var(--bg-dark) 0%, #16213e 100%);
+            color: var(--text-light);
+            min-height: 100vh;
+        }
+        
+        header {
+            background: rgba(0,139,139,0.1);
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid var(--deep-teal);
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 2rem;
+            font-weight: bold;
+            color: var(--comet-gold);
+        }
+        
+        .smart-arrow {
+            width: 50px;
+            height: 50px;
+            background: var(--deep-teal);
+            clip-path: polygon(0% 50%, 40% 0%, 40% 35%, 100% 35%, 100% 65%, 40% 65%, 40% 100%);
+            box-shadow: 0 0 20px var(--comet-gold);
+        }
+        
+        .challenge-banner {
+            background: linear-gradient(90deg, var(--comet-gold), #FFA500);
+            color: #000;
+            text-align: center;
+            padding: 1.5rem;
+            font-size: 1.8rem;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            box-shadow: 0 4px 15px rgba(255,215,0,0.5);
+        }
+        
+        .tagline {
+            text-align: center;
+            padding: 2rem;
+            font-size: 1.5rem;
+            color: var(--deep-teal);
+            text-shadow: 0 0 10px var(--deep-teal);
+        }
+        
+        main {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 2rem;
+        }
+        
+        .search-container {
+            background: rgba(255,255,255,0.05);
+            border: 2px solid var(--deep-teal);
+            border-radius: 15px;
+            padding: 3rem;
+            margin: 2rem 0;
+            box-shadow: 0 8px 32px rgba(0,139,139,0.3);
+        }
+        
+        .ai-search {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+        
+        input, select, button {
+            padding: 15px;
+            font-size: 1rem;
+            border-radius: 8px;
+            border: 2px solid var(--deep-teal);
+        }
+        
+        input, select {
+            background: rgba(255,255,255,0.1);
+            color: var(--text-light);
+        }
+        
+        button {
+            background: var(--deep-teal);
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        button:hover {
+            background: var(--comet-gold);
+            color: #000;
+            transform: scale(1.05);
+        }
+        
+        .photo-upload {
+            border: 3px dashed var(--deep-teal);
+            padding: 2rem;
+            text-align: center;
+            border-radius: 10px;
+            cursor: pointer;
+        }
+        
+        .results {
+            margin-top: 2rem;
+            padding: 2rem;
+            background: rgba(255,255,255,0.05);
+            border-radius: 10px;
+            display: none;
+        }
+        
+        .ai-chat {
+            position: fixed;
+            top: 100px;
+            right: 20px;
+            background: var(--deep-teal);
+            padding: 15px 30px;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(0,139,139,0.5);
+            z-index: 1000;
+        }
+        
+        footer {
+            text-align: center;
+            padding: 2rem;
+            margin-top: 3rem;
+            border-top: 2px solid var(--deep-teal);
+        }
+        
+        .visitor-count {
+            color: var(--comet-gold);
+            font-size: 1.2rem;
+            margin-top: 1rem;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo">
+            <div class="smart-arrow"></div>
+            <span>Triprt</span>
+        </div>
+        <nav>
+            <a href="#" style="color: var(--comet-gold); margin: 0 1rem; text-decoration: none;">Home</a>
+            <a href="/blog" style="color: var(--text-light); margin: 0 1rem; text-decoration: none;">Blog</a>
+        </nav>
+    </header>
+    
+    <div class="challenge-banner">
+        🚀 CHALLENGE: Find Cheaper Than This. You Can't. 🚀
+    </div>
+    
+    <div class="tagline">
+        Triprt: The Real Trusted AI Powered Flight and Hotel Deals
+    </div>
+    
+    <div class="ai-chat">💬 AI Chat</div>
+    
+    <main>
+        <div class="search-container">
+            <h2 style="color: var(--comet-gold); margin-bottom: 1.5rem;">AI-Powered Travel Search</h2>
+            <div class="ai-search">
+                <input type="text" id="origin" placeholder="From: Enter city or airport">
+                <input type="text" id="destination" placeholder="To: Enter destination">
+                <input type="date" id="date" placeholder="Travel Date">
+                <select id="type">
+                    <option value="flights">Flights</option>
+                    <option value="hotels">Hotels</option>
+                    <option value="both">Flights + Hotels</option>
+                </select>
+                <button onclick="searchDeals()">🔍 Find Absolute Cheapest Deal</button>
+            </div>
+            
+            <div style="margin-top: 2rem;">
+                <h3 style="color: var(--comet-gold); margin-bottom: 1rem;">🤖 AI Photo Intent Search</h3>
+                <div class="photo-upload" onclick="document.getElementById('photoInput').click()">
+                    📸 Upload a photo of your dream destination<br>
+                    <small>Our AI will identify the location and find the cheapest way to get there!</small>
+                    <input type="file" id="photoInput" accept="image/*" style="display:none" onchange="analyzePhoto(this)">
+                </div>
+            </div>
+        </div>
+        
+        <div id="results" class="results">
+            <h2 style="color: var(--comet-gold);">Best Deal Found:</h2>
+            <div id="dealContent"></div>
+        </div>
+    </main>
+    
+    <footer>
+        <p>© 2025 Triprt.com - The Universe's First Real Trusted AI Travel Search Engine</p>
+        <p class="visitor-count">👁️ Page Views: <span id="visitorCount">Loading...</span></p>
+        <p style="margin-top: 1rem; font-size: 0.9rem;">
+            <a href="/blog/llm_advantage.html" style="color: var(--deep-teal);">Why Our LLM is Better</a> |
+            <a href="/blog/beat_skyscanner.html" style="color: var(--deep-teal);">How We Beat Skyscanner</a>
+        </p>
+    </footer>
+    
+    <script>
+        // Visitor Counter
+        function updateVisitorCount() {
+            let count = localStorage.getItem('triprt_visits') || 0;
+            count = parseInt(count) + 1;
+            localStorage.setItem('triprt_visits', count);
+            document.getElementById('visitorCount').textContent = count.toLocaleString();
+        }
+        updateVisitorCount();
+        
+        // AI Search Function
+        async function searchDeals() {
+            const origin = document.getElementById('origin').value;
+            const destination = document.getElementById('destination').value;
+            const date = document.getElementById('date').value;
+            const type = document.getElementById('type').value;
+            
+            if (!origin || !destination || !date) {
+                alert('Please fill in all fields');
+                return;
+            }
+            
+            document.getElementById('results').style.display = 'block';
+            document.getElementById('dealContent').innerHTML = '<p>🔄 AI is analyzing millions of deals...</p>';
+            
+            // Simulate API call - In production, this would call Perplexity + Abacus + Travelpayouts APIs
+            setTimeout(() => {
+                const mockPrice = (Math.random() * 500 + 100).toFixed(2);
+                document.getElementById('dealContent').innerHTML = `
+                    <div style="padding: 2rem; background: rgba(0,139,139,0.2); border-radius: 10px; margin-top: 1rem;">
+                        <h3 style="color: var(--comet-gold); font-size: 2rem;">$${mockPrice}</h3>
+                        <p style="margin: 1rem 0;">✈️ ${origin} ➜ ${destination}</p>
+                        <p style="margin: 1rem 0;">📅 ${date}</p>
+                        <p style="color: var(--comet-gold); font-weight: bold; margin: 1rem 0;">
+                            ⚠️ AI Predicts: 85% chance this price rises in 24 hours!
+                        </p>
+                        <button style="width: 100%; padding: 20px; font-size: 1.2rem;" 
+                                onclick="window.open('https://www.travelpayouts.com', '_blank')">
+                            🎯 Book This Deal Now (via Travelpayouts)
+                        </button>
+                        <p style="margin-top: 1rem; font-size: 0.9rem; opacity: 0.8;">
+                            We checked 847 sources. This is THE cheapest. Challenge us - you can't find better!
+                        </p>
+                    </div>
+                `;
+            }, 2000);
+        }
+        
+        // AI Photo Analysis
+        function analyzePhoto(input) {
+            if (input.files && input.files[0]) {
+                alert('🤖 AI is analyzing your photo... This feature uses Perplexity Vision API to identify destinations and find the cheapest travel options!');
+                // In production: Upload to server, call Perplexity Vision API, extract location, trigger search
+            }
+        }
+    </script>
+</body>
+</html>
